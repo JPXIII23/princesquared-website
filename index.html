@@ -53,6 +53,16 @@ h1 .a{opacity:0;transform:translateY(22px)}
 .how svg{width:100%;height:auto;display:block}
 .how h2{font-size:clamp(46px,6.4vw,112px)}
 .how p,.cost p,.end p{margin-top:16px;color:var(--mute);font-size:clamp(19px,1.7vw,26px)}
+.film{padding:70px var(--side) 60px;display:grid;grid-template-columns:1fr 58vw;gap:5vw;align-items:center}
+.film h2{font-size:clamp(46px,5.6vw,98px)}
+.tv{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.tv video,.tv button,.tv img{position:absolute;left:0;top:0;width:100%;height:100%}
+.tv img{object-fit:cover}
+.tv button{border:0;padding:0;background:none;color:#fff;cursor:pointer}
+.tv button:focus-visible{outline-offset:-6px;outline-color:#fff}
+.tv span{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:.6em;background:var(--red);font:800 clamp(24px,2.1vw,36px)/1 Archivo,system-ui,sans-serif;padding:.8em 1.1em;transition:background .15s,color .15s}
+.tv span:before{content:"";border:solid transparent;border-width:.44em 0 .44em .74em;border-left-color:currentColor}
+.tv button:hover span{background:#fff;color:var(--ink)}
 .head{padding:90px var(--side) 44px;font-size:clamp(48px,7.6vw,132px)}
 .made{padding:0 var(--side) 130px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
 .made div{background:#fff;color:var(--ink);aspect-ratio:3/3.6;padding:9%;display:flex;flex-direction:column;justify-content:space-between}
@@ -162,6 +172,7 @@ h1{font-size:min(12.2vw,58px)}
 .tip{justify-content:space-between;margin-top:8px}.how .tip p{font-size:14px}
 .how h2{font-size:min(12.4vw,60px)}
 .how p,.cost p,.end p{margin-top:10px;font-size:19px}
+.film{display:block;padding:34px 0 30px}.film h2{padding:0 var(--side) 20px;font-size:min(12.4vw,60px)}.tv span{font-size:22px}
 .head{padding:36px var(--side) 30px;font-size:min(14.4vw,70px)}
 .made{padding:0 34px 80px;grid-template-columns:1fr;gap:24px}
 .made div{aspect-ratio:auto;flex-direction:row;align-items:center;gap:20px;padding:22px}
@@ -220,6 +231,10 @@ h1{font-size:min(12.2vw,58px)}
 <div class="tx"><h2>You make<br>the call.</h2><p>Nothing goes out until you say so.</p></div></div>
 </section>
 
+<section class="film" id="film"><h2>Watch me check<br>a real deal.</h2>
+<div class="tv"><video id="vid" src="net-lease.mp4" preload="none" playsinline aria-label="Jesse checks a net lease deal"><track kind="captions" src="captions.vtt" srclang="en" label="English"></video>
+<button id="play" aria-label="Play the video, 1 minute 42 seconds"><img src="poster.jpg" alt="" loading="lazy" width="1920" height="1080"><span>Play 1:42</span></button></div></section>
+
 <h2 class="head">I've already<br>built these.</h2>
 <section class="made see">
 <div class="drop"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M20 60h160v82H20z" fill="#d9deec"/><path d="M12 34h176v20H12z" fill="#0c0d12"/><path d="M20 54h27v18H20zM74 54h26v18H74zM127 54h26v18h-26z" fill="#ff2338"/><path d="M34 88h50v40H34z" fill="#8f98b3"/><path d="M104 88h26v54h-26z" fill="#0c0d12"/><path d="M144 88h24v40h-24z" fill="#8f98b3"/></svg><h3>Net lease deal checker</h3></div>
@@ -241,6 +256,8 @@ h1{font-size:min(12.2vw,58px)}
 const $=i=>document.getElementById(i),hero=$('hero'),D=document.documentElement;
 const beat=n=>{hero.classList.toggle('b1',n==1);hero.classList.toggle('b2',n==2)};
 document.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{$('done').hidden=false;$('done').textContent=b.dataset.s});
+// the video downloads only after a tap
+$('play').onclick=()=>{const v=$('vid');v.controls=true;$('play').hidden=true;v.focus();v.play().catch(()=>{})};
 const rest=()=>{hero.classList.add('still');document.querySelectorAll('source').forEach(x=>x.remove());$('pic').src=innerWidth<=760?'final-phone.jpg':'final.jpg';beat(2)};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)rest();
 else{
